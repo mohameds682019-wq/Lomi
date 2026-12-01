@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b5d56" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lumi by Nextcare" />
+  <title>Lumi by Nextcare</title>
+  <link id="dynamic-manifest" rel="manifest" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" />
+  <style>
+    :root {
+      --lumi-teal: #0b5d56;
+      --lumi-teal-dark: #07443f;
+      --lumi-teal-soft: #e6f3f1;
+      --lumi-amber: #f5b800;
+      --lumi-amber-dark: #d89b00;
+      --lumi-bg: #f6f7f9;
+      --lumi-card: #ffffff;
+      --lumi-gray-box: #eceef1;
+      --lumi-text: #1c242b;
+      --lumi-muted: #68737d;
+      --lumi-border: #e1e5ea;
+      --lumi-danger-bg: #fdecef;
+      --lumi-danger-text: #b4233c;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", sans-serif;
+      background: var(--lumi-bg);
+      color: var(--lumi-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Yellow Glowing Ring Logo */
+    .yellow-ring-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 30% 25%, #ffe57f 0%, #ffc400 45%, #e59a00 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(245, 184, 0, 0.35), inset 0 0 14px rgba(255, 255, 255, 0.55);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .yellow-ring-logo::after {
+      content: "";
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 6.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.9), inset 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    .yellow-ring-logo.sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(245, 184, 0, 0.3);
+    }
+
+    .yellow-ring-logo.sm::after {
+      width: 22px;
+      height: 22px;
+      border-width: 3.5px;
+    }
+
+    /* Lock Screen */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: #101318;
+      color: #f8fafc;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      direction: ltr;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: #181c24;
+      border: 1px solid #282f3b;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .lock-top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+
+    .badge-locked {
+      background: rgba(245, 184, 0, 0.14);
+      color: #ffca28;
+      border: 1px solid rgba(245, 184, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .badge-guard {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid #2e3646;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .lock-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 14px 0 6px;
+      color: #ffffff;
+    }
+
+    .lock-sub {
+      font-size: 13px;
+      color: #9aa5b4;
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+
+    .setup-box {
+      background: rgba(245, 184, 0, 0.10);
+      border: 1px solid rgba(245, 184, 0, 0.30);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: #e2e8f0;
+      text-align: left;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .setup-box code {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #ffd54f;
+      font-weight: 700;
+    }
+
+    .pw-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .pw-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #11151c;
+      border: 1px solid #2e3646;
+      border-radius: 12px;
+      padding: 2px 10px;
+      margin-bottom: 14px;
+    }
+
+    .pw-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 15px;
+      padding: 12px 6px;
+    }
+
+    .pw-toggle {
+      background: transparent;
+      border: none;
+      color: #9aa5b4;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 6px 8px;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #ffca28 0%, #f5b000 100%);
+      color: #16191f;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(245, 176, 0, 0.28);
+    }
+
+    .lock-error {
+      color: #ff6b81;
+      font-size: 12px;
+      margin-top: 10px;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    /* Main App Container */
+    #appShell {
+      display: none;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--lumi-bg);
+      padding-bottom: 82px;
+      position: relative;
+    }
+
+    /* Top Header */
+    .top-header {
+      background: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--lumi-border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--lumi-gray-box);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 17px;
+      color: var(--lumi-text);
+      position: relative;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: #1b2a6b;
+      letter-spacing: -0.4px;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--lumi-muted);
+      font-weight: 700;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Active Client Banner */
+    .active-client-bar {
+      margin: 12px 14px 4px;
+      background: #ffffff;
+      border: 1px solid var(--lumi-border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .client-meta-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--lumi-text);
+      margin-bottom: 2px;
+    }
+
+    .client-meta-sub {
+      font-size: 11px;
+      color: var(--lumi-muted);
+      font-weight: 600;
+    }
+
+    .btn-view-card-pill {
+      background: var(--lumi-teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(11, 93, 86, 0.25);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--lumi-text);
+      margin: 16px 16px 10px;
+    }
+
+    /* Home Grid (2x2 Medical Services) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 0 14px;
+    }
+
+    .service-tile {
+      background: var(--lumi-gray-box);
+      border-radius: var(--radius-lg);
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .service-tile:active {
+      transform: scale(0.98);
+      border-color: var(--lumi-teal);
+    }
+
+    .tile-lock {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 13px;
+      color: #52606d;
+    }
+
+    .tile-illustration {
+      width: 58px;
+      height: 52px;
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tile-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--lumi-text);
+      line-height: 1.35;
+    }
+
+    /* Insurance Services List */
+    .ins-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 14px;
+    }
+
+    .ins-row-card {
+      background: #ffffff;
+      border: 1px solid var(--lumi-border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ins-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #4b5563;
+      font-size: 15px;
+    }
+
+    .ins-row-text {
+      flex: 1;
+    }
+
+    .ins-row-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--lumi-text);
+      margin-bottom: 2px;
+    }
+
+    .ins-row-desc {
+      font-size: 12px;
+      color: var(--lumi-muted);
+    }
+
+    .ins-row-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--lumi-teal-soft);
+      color: var(--lumi-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Care Tab Cards */
+    .network-banner {
+      margin: 14px;
+      background: linear-gradient(135deg, #0b5d56 0%, #094b45 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .network-banner h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .network-banner p {
+      margin: 0 0 12px;
+      font-size: 12px;
+      opacity: 0.92;
+      line-height: 1.5;
+    }
+
+    .network-cta {
+      background: #063834;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .care-item-card {
+      margin: 0 14px 10px;
+      background: #ffffff;
+      border: 1px solid var(--lumi-border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Drawer / Menu Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 120;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 390px;
+      height: 100%;
+      background: #ffffff;
+      overflow-y: auto;
+      padding: 18px 16px 32px;
+      position: relative;
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      color: var(--lumi-text);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .avatar-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #d1d5db;
+      color: #ffffff;
+      font-size: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 10px;
+    }
+
+    .policy-alert-box {
+      background: var(--lumi-danger-bg);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .policy-alert-text {
+      text-align: right;
+      flex: 1;
+    }
+
+    .policy-alert-line1 {
+      font-size: 12px;
+      color: var(--lumi-danger-text);
+      font-weight: 700;
+    }
+
+    .policy-alert-line2 {
+      font-size: 14px;
+      color: #881327;
+      font-weight: 900;
+    }
+
+    .drawer-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 6px;
+      border-bottom: 1px solid #f1f3f6;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--lumi-text);
+    }
+
+    .promo-tag {
+      background: #c84b11;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+      font-weight: 800;
+    }
+
+    /* Profile & Client Editor Panel */
+    .profile-hero-card {
+      margin: 14px;
+      background: #ffffff;
+      border: 1px solid var(--lumi-border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary-teal {
+      width: 100%;
+      background: var(--lumi-teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(11, 93, 86, 0.22);
+    }
+
+    .btn-secondary-outline {
+      width: 100%;
+      background: #ffffff;
+      color: var(--lumi-teal);
+      border: 1.5px solid var(--lumi-teal);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--lumi-text);
+      margin-bottom: 5px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--lumi-border);
+      background: #fafbfc;
+      font-size: 13px;
+      color: var(--lumi-text);
+      font-family: inherit;
+    }
+
+    .client-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .client-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--lumi-border);
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .client-chip.active {
+      background: var(--lumi-teal);
+      color: #ffffff;
+      border-color: var(--lumi-teal);
+    }
+
+    /* Clean Card Viewer Modal */
+    .card-viewer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .card-viewer-overlay.open {
+      display: flex;
+    }
+
+    .card-viewer-controls {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .viewer-pill-btn {
+      background: #ffffff;
+      color: #111827;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .viewer-close-btn {
+      background: #1f2937;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .insurance-card-surface {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 18px 16px 16px;
+      color: #2b303a;
+      direction: ltr;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .ic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .ic-nextcare {
+      font-size: 22px;
+      font-weight: 800;
+      color: #242933;
+      letter-spacing: -0.6px;
+      line-height: 1;
+    }
+
+    .ic-misr {
+      text-align: right;
+      line-height: 1.1;
+    }
+
+    .ic-misr-ar {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .ic-misr-en {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: #4b5563;
+      letter-spacing: 0.4px;
+    }
+
+    .ic-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 6px 10px;
+      font-size: 11px;
+      align-items: start;
+    }
+
+    .ic-row {
+      display: flex;
+      gap: 6px;
+      line-height: 1.38;
+      margin-bottom: 3px;
+    }
+
+    .ic-lbl {
+      color: #6b7280;
+      font-weight: 600;
+      min-width: 68px;
+      flex-shrink: 0;
+    }
+
+    .ic-lbl-r {
+      color: #6b7280;
+      font-weight: 600;
+      min-width: 78px;
+      flex-shrink: 0;
+    }
+
+    .ic-val {
+      color: #1f2937;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .ic-code-note {
+      text-align: right;
+      font-size: 10px;
+      font-weight: 700;
+      color: #374151;
+      margin: 12px 0 6px;
+      direction: rtl;
+    }
+
+    .ic-ar-disclaimer {
+      direction: rtl;
+      text-align: right;
+      font-size: 9.5px;
+      color: #374151;
+      line-height: 1.55;
+    }
+
+    .ic-back-box {
+      direction: rtl;
+      text-align: right;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: #1f2937;
+    }
+
+    .ic-back-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 0 0 8px;
+    }
+
+    .ic-back-list {
+      margin: 0;
+      padding-right: 18px;
+    }
+
+    .ic-back-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Bottom Sheet for Locked / Info Actions */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 150;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-top: 1px solid var(--lumi-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px;
+    }
+
+    .nav-btn.active {
+      color: var(--lumi-teal);
+      font-weight: 800;
+    }
+
+    .nav-icon {
+      font-size: 19px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 300;
+      display: none;
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-top-badges">
+        <span class="badge-locked">OWNER LOCKED</span>
+        <span class="badge-guard">SHA-256 Guard</span>
+      </div>
+      <div style="display:flex;justify-content:center;">
+        <div class="yellow-ring-logo"></div>
+      </div>
+      <h1 class="lock-title">Lumi by Nextcare</h1>
+      <p class="lock-sub">Owner access required. Enter the Master Password to unlock the application.</p>
+      <div class="setup-box">
+        <strong>Initial Setup Mode</strong><br />
+        Default test password: <code>1234</code>. Once unlocked, set your custom Master Password in Owner Security.
+      </div>
+      <div class="pw-row">
+        <span>Master Password</span>
+        <span id="attemptsCounter">0 / 5 attempts</span>
+      </div>
+      <div class="pw-input-wrap">
+        <input id="masterPasswordInput" type="password" placeholder="Enter master password..." autocomplete="current-password" />
+        <button type="button" class="pw-toggle" id="togglePwBtn">Show</button>
+      </div>
+      <button type="button" class="unlock-btn" id="unlockBtn">Unlock Application</button>
+      <div class="lock-error" id="lockErrorMsg"></div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="appShell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button type="button" class="icon-circle-btn" id="openDrawerBtn" title="القائمة">☰</button>
+        <button type="button" class="icon-circle-btn" id="openNotificationsBtn" title="الإشعارات">🔔</button>
+      </div>
+      <div class="brand-block" id="brandHomeBtn">
+        <div>
+          <span class="brand-name">Lumi</span>
+          <span class="brand-sub">by Nextcare</span>
+        </div>
+        <div class="yellow-ring-logo sm"></div>
+      </div>
+    </header>
+
+    <!-- Active Client Quick Strip -->
+    <div class="active-client-bar">
+      <div>
+        <div class="client-meta-name" id="topClientName">حسام محمود عبدالتواب محمود</div>
+        <div class="client-meta-sub" id="topClientMeta">تاريخ الميلاد: 2000/07/13</div>
+      </div>
+      <button type="button" class="btn-view-card-pill" id="quickCardBtn">عرض بطاقة التأمين</button>
+    </div>
+
+    <!-- TAB 1: HOME -->
+    <main id="tab-home">
+      <h2 class="section-title">الخدمات الطبية</h2>
+      <div class="services-grid">
+        <div class="service-tile" data-locked="true" data-title="استشارة طبية عن بعد" data-desc="احصل على استشارة طبية عن بعد مع أطباء معتمدين ضمن الشبكة الطبية.">
+          <span class="tile-lock">🔒</span>
+          <div class="tile-illustration">🩺</div>
+          <div class="tile-label">استشارة طبية عن بعد</div>
+        </div>
+        <div class="service-tile" data-locked="false" data-title="مدقق الأعراض" data-desc="تحقق من الأعراض التي تشعر بها في أقل من دقيقتين واحصل على التوجيه المناسب.">
+          <div class="tile-illustration">📋</div>
+          <div class="tile-label">مدقق الأعراض</div>
+        </div>
+        <div class="service-tile" data-locked="true" data-title="تحدث مع طبيب" data-desc="تواصل مع طبيب عبر الدردشة أو المكالمة للحصول على استشارة فورية.">
+          <span class="tile-lock">🔒</span>
+          <div class="tile-illustration">💬</div>
+          <div class="tile-label">تحدث مع طبيب</div>
+        </div>
+        <div class="service-tile" data-locked="false" data-title="المرافق الطبية والمواعيد" data-desc="ابحث عن المستشفيات والعيادات والصيدليات ضمن شبكة GN_MI_Yodawy.">
+          <div class="tile-illustration">🏥</div>
+          <div class="tile-label">المرافق الطبية والمواعيد</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">خدمات التأمين</h2>
+      <div class="ins-list">
+        <div class="ins-row-card" data-locked="true" data-title="تغطية بوليصة التأمين" data-desc="تحقق من المزايا والتغطية الخاصة بك ونسب التحمل">
+          <div class="ins-row-left">🔒</div>
+          <div class="ins-row-text">
+            <div class="ins-row-title">تغطية بوليصة التأمين</div>
+            <div class="ins-row-desc">تحقق من المزايا والتغطية الخاصة بك</div>
+          </div>
+          <div class="ins-row-badge">🛡️</div>
+        </div>
+
+        <div class="ins-row-card" data-locked="true" data-title="المطالبات والموافقات المسبقة" data-desc="إدارة المطالبات والموافقات الطبية">
+          <div class="ins-row-left">🔒</div>
+          <div class="ins-row-text">
+            <div class="ins-row-title">المطالبات والموافقات المسبقة</div>
+            <div class="ins-row-desc">إدارة المطالبات والموافقات</div>
+          </div>
+          <div class="ins-row-badge">📝</div>
+        </div>
+
+        <div class="ins-row-card" data-locked="true" data-title="الإحالات والوصفات الطبية" data-desc="عرض الإحالات والوصفات الطبية الخاصة بك">
+          <div class="ins-row-left">🔒</div>
+          <div class="ins-row-text">
+            <div class="ins-row-title">الإحالات والوصفات الطبية</div>
+            <div class="ins-row-desc">عرض الإحالات والوصفات الطبية الخاصة بك</div>
+          </div>
+          <div class="ins-row-badge">💊</div>
+        </div>
+
+        <div class="ins-row-card" data-locked="false" data-title="مزوّد الرعاية الصحية" data-desc="البحث في أكثر من 200 مزوّد خدمة">
+          <div class="ins-row-left">←</div>
+          <div class="ins-row-text">
+            <div class="ins-row-title">مزوّد الرعاية الصحية</div>
+            <div class="ins-row-desc">البحث في أكثر من 200 مزوّد خدمة</div>
+          </div>
+          <div class="ins-row-badge" style="background:#ffe4e6;color:#be123c;">H</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: CARE -->
+    <main id="tab-care" style="display:none;">
+      <div class="network-banner">
+        <div>
+          <h3>شبكتنا الصحية</h3>
+          <p>تصفّح مزوّدي الرعاية الصحية ضمن شبكتنا</p>
+          <button type="button" class="network-cta" id="searchNetworkBtn">إبحث ضمن الشبكة الصحية &lt;</button>
+        </div>
+        <div style="font-size:44px;">👨‍⚕️</div>
+      </div>
+
+      <h2 class="section-title">هل تشعر بتوعك؟</h2>
+      <div class="care-item-card" data-locked="false" data-title="تحقق من الأعراض التي تشعر بها" data-desc="تحقق من الأعراض التي تشعر بها في أقل من دقيقتين واحصل على التوجيه الصحيح.">
+        <div class="ins-row-left">←</div>
+        <div class="ins-row-text">
+          <div class="ins-row-title">تحقق من الأعراض التي تشعر بها</div>
+          <div class="ins-row-desc">تحقق من الأعراض في أقل من دقيقتين واحصل على التوجيه الصحيح.</div>
+        </div>
+        <div class="ins-row-badge">🩺</div>
+      </div>
+
+      <div class="care-item-card" data-locked="true" data-title="تحدث مع طبيب" data-desc="احصل على استشارة طبية فورية.">
+        <div class="ins-row-left">🔒</div>
+        <div class="ins-row-text">
+          <div class="ins-row-title">تحدث مع طبيب</div>
+          <div class="ins-row-desc">احصل على استشارة طبية فورية.</div>
+        </div>
+        <div class="ins-row-badge">💬</div>
+      </div>
+
+      <div class="care-item-card" data-locked="true" data-title="تواصل مع طبيب عبر الفيديو" data-desc="احصل على استشارة طبية فورية عبر الدردشة أو مكالمة هاتفية أو فيديو.">
+        <div class="ins-row-left">🔒</div>
+        <div class="ins-row-text">
+          <div class="ins-row-title">تواصل مع طبيب عبر الفيديو</div>
+          <div class="ins-row-desc">استشارة طبية فورية عبر الدردشة أو مكالمة هاتفية أو مكالمة فيديو</div>
+        </div>
+        <div class="ins-row-badge">📹</div>
+      </div>
+
+      <div class="care-item-card" data-locked="false" data-title="احجز موعد" data-desc="ابحث عن الأطباء والمرافق الطبية واحجز موعداً وفقاً لاحتياجاتك.">
+        <div class="ins-row-left">←</div>
+        <div class="ins-row-text">
+          <div class="ins-row-title">احجز موعد</div>
+          <div class="ins-row-desc">ابحث عن الأطباء والمرافق الطبية، احجز موعداً وفقاً لاحتياجاتك</div>
+        </div>
+        <div class="ins-row-badge">📅</div>
+      </div>
+
+      <div class="care-item-card" data-locked="true" data-title="اطلب أدويتك" data-desc="اطلب الأدوية الموصوفة لك على الفور.">
+        <div class="ins-row-left">🔒</div>
+        <div class="ins-row-text">
+          <div class="ins-row-title">اطلب أدويتك</div>
+          <div class="ins-row-desc">اطلب الأدوية الموصوفة لك على الفور</div>
+        </div>
+        <div class="ins-row-badge">💊</div>
+      </div>
+    </main>
+
+    <!-- TAB 3: CLAIMS & PROFILE MANAGEMENT -->
+    <main id="tab-claims" style="display:none;">
+      <div class="profile-hero-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:16px;font-weight:900;color:var(--lumi-text);">ملف التعريف وبطاقة التأمين</div>
+            <div style="font-size:12px;color:var(--lumi-muted);">تحكم في الاسم وتاريخ الميلاد ثم افتح البطاقة مباشرة</div>
+          </div>
+          <div class="yellow-ring-logo sm"></div>
+        </div>
+
+        <button type="button" class="btn-primary-teal" id="profileViewCardBtn">
+          <span>🪪</span>
+          <span>عرض بطاقة التأمين</span>
+        </button>
+      </div>
+
+      <div class="profile-hero-card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:10px;">تغيير بيانات العميل (الاسم وتاريخ الميلاد)</div>
+        <div class="client-chip-list" id="clientChipsContainer"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="editClientName">الاسم</label>
+          <input type="text" id="editClientName" class="form-input" placeholder="اكتب اسم العميل..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editClientDob">تاريخ الميلاد</label>
+          <input type="text" id="editClientDob" class="form-input" placeholder="مثال: 2000/07/13" />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <button type="button" class="btn-primary-teal" id="saveClientBtn">حفظ التعديلات</button>
+          <button type="button" class="btn-secondary-outline" id="addNewClientBtn">+ عميل جديد</button>
+        </div>
+      </div>
+
+      <div class="profile-hero-card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:8px;">كلمة المرور الرئيسية للتطبيق</div>
+        <div class="form-group">
+          <input type="password" id="newMasterPwInput" class="form-input" placeholder="كلمة المرور الرئيسية الجديدة..." />
+        </div>
+        <button type="button" class="btn-secondary-outline" id="updateMasterPwBtn">تحديث كلمة المرور</button>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="home">
+        <span class="nav-icon">🏠</span>
+        <span>الصفحة الرئيسية</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="care">
+        <span class="nav-icon">💚</span>
+        <span>الرعاية</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="claims">
+        <span class="nav-icon">📄</span>
+        <span>المطالبات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Side Menu Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button type="button" class="drawer-close" id="closeDrawerBtn">✕</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-weight:800;font-size:13px;color:var(--lumi-text);">Lumi by Nextcare</span>
+          <div class="yellow-ring-logo sm" style="width:28px;height:28px;border-radius:8px;"></div>
+        </div>
+      </div>
+
+      <div class="avatar-circle">👤</div>
+      <div style="text-align:center;font-size:15px;font-weight:800;" id="drawerClientName">حسام محمود عبدالتواب محمود</div>
+      <div style="text-align:center;font-size:12px;color:var(--lumi-muted);margin-top:2px;">mohameds682019@gmail.com</div>
+
+      <div class="policy-alert-box">
+        <button type="button" id="drawerAddPolicyBtn" style="width:28px;height:28px;border-radius:50%;border:1.5px solid #0b5d56;background:#fff;color:#0b5d56;font-weight:900;cursor:pointer;">+</button>
+        <div class="policy-alert-text">
+          <div class="policy-alert-line1">بطاقة التأمين</div>
+          <div class="policy-alert-line2" id="drawerDobText">2000/07/13</div>
+        </div>
+        <div style="font-size:20px;">🛡️</div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <button type="button" class="btn-primary-teal" id="drawerViewCardBtn">عرض بطاقة التأمين</button>
+      </div>
+
+      <div class="drawer-menu-item" id="drawerOpenProfileBtn">
+        <span>👤</span>
+        <span style="flex:1;margin-right:10px;">الملف الشخصي وتعديل البيانات</span>
+        <span>‹</span>
+      </div>
+      <div class="drawer-menu-item" id="drawerOpenNotifBtn">
+        <span>🔔</span>
+        <span style="flex:1;margin-right:10px;">الإشعارات</span>
+        <span>‹</span>
+      </div>
+      <div class="drawer-menu-item" id="drawerPromoBtn">
+        <span>🎁</span>
+        <span style="flex:1;margin-right:10px;">الرمز الترويجي <span class="promo-tag">جديد</span></span>
+        <span>‹</span>
+      </div>
+      <div class="drawer-menu-item" id="drawerHelpBtn">
+        <span>❓</span>
+        <span style="flex:1;margin-right:10px;">المساعدة والدعم</span>
+        <span>‹</span>
+      </div>
+      <div class="drawer-menu-item" id="drawerLegalBtn">
+        <span>ⓘ</span>
+        <span style="flex:1;margin-right:10px;">المستندات القانونية</span>
+        <span>‹</span>
+      </div>
+      <div class="drawer-menu-item" id="drawerLockNowBtn" style="color:#b4233c;border-bottom:none;">
+        <span>🔒</span>
+        <span style="flex:1;margin-right:10px;">قفل التطبيق الآن</span>
+        <span>‹</span>
+      </div>
+
+      <div style="text-align:center;font-size:11px;color:#9ca3af;margin-top:20px;">إصدار التطبيق: 8.0.2.0.0</div>
+    </div>
+  </div>
+
+  <!-- Insurance Card Viewer Modal -->
+  <div class="card-viewer-overlay" id="insuranceCardModal">
+    <div class="card-viewer-controls">
+      <button type="button" class="viewer-pill-btn" id="flipCardActionBtn">الوجه الخلفي</button>
+      <button type="button" class="viewer-close-btn" id="closeCardModalBtn">✕</button>
+    </div>
+
+    <!-- FRONT SIDE -->
+    <div class="insurance-card-surface" id="cardFrontView">
+      <div class="ic-header">
+        <div class="ic-nextcare">nextcare</div>
+        <div class="ic-misr">
+          <div class="ic-misr-ar">مصر للتأمين</div>
+          <div class="ic-misr-en">MISR INSURANCE</div>
+        </div>
+      </div>
+
+      <div class="ic-grid">
+        <div>
+          <div class="ic-row"><span class="ic-lbl">Policy Holder:</span><span class="ic-val">Nile Projects</span></div>
+          <div class="ic-row"><span class="ic-lbl">Name:</span><span class="ic-val" id="cardFrontName">حسام محمود عبدالتواب محمود</span></div>
+          <div class="ic-row"><span class="ic-lbl">Card No:</span><span class="ic-val">920A-1CAE-DEF8-CFC6</span></div>
+          <div class="ic-row"><span class="ic-lbl">DOB:</span><span class="ic-val" id="cardFrontDob">2000/07/13</span></div>
+          <div class="ic-row"><span class="ic-lbl">Expiry:</span><span class="ic-val">14 يناير 2027</span></div>
+          <div class="ic-row"><span class="ic-lbl">Category:</span><span class="ic-val">A</span></div>
+          <div class="ic-row"><span class="ic-lbl">Pharmacy:</span><span class="ic-val">Co-Part: 20%</span></div>
+          <div class="ic-row"><span class="ic-lbl">Network:</span><span class="ic-val">GN_MI_Yodawy</span></div>
+        </div>
+
+        <div>
+          <div class="ic-row"><span class="ic-lbl-r">Maternity:</span><span class="ic-val">No</span></div>
+          <div class="ic-row"><span class="ic-lbl-r">Optical:</span><span class="ic-val">Yes</span></div>
+          <div class="ic-row"><span class="ic-lbl-r">Dental:</span><span class="ic-val">Yes</span></div>
+          <div class="ic-row"><span class="ic-lbl-r">Out-Patient:</span><span class="ic-val">Co-Part: 20%</span></div>
+        </div>
+      </div>
+
+      <div class="ic-code-note">A-Single-CH</div>
+      <div class="ic-ar-disclaimer">
+        برجاء الاطلاع على بطاقة الرقم القومي قبل تقديم الخدمة.
+        <br />
+        العلاج الطبيعي و خدمات الأسنان غير مغطاة داخل المستشفيات و في حالات الطوارئ و الحجز بالمستشفيات.
+        <br />
+        تتحمل 20% على جميع خدمات الحالات الطارئة وتتمثل الكشف والأشعة والتحاليل والعلاج الطبيعي والأدوية.
+        <br />
+        . لا يوجد تسجل على أدوية العلاج الشهري التي لها PIC
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="insurance-card-surface" id="cardBackView" style="display:none;">
+      <div class="ic-header">
+        <div class="ic-nextcare">nextcare</div>
+        <div class="ic-misr">
+          <div class="ic-misr-ar">مصر للتأمين</div>
+          <div class="ic-misr-en">MISR INSURANCE</div>
+        </div>
+      </div>
+
+      <div class="ic-back-box">
+        <div class="ic-back-title">الوجه الخلفي لبطاقة التأمين</div>
+        <ul class="ic-back-list">
+          <li>الاسم: <span id="cardBackName">حسام محمود عبدالتواب محمود</span></li>
+          <li>تاريخ الميلاد: <span id="cardBackDob">2000/07/13</span></li>
+          <li>الشبكة: GN_MI_Yodawy</li>
+          <li>تُبرز البطاقة مع بطاقة الرقم القومي عند تقديم الخدمة الطبية.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet for Locked / Info Actions -->
+  <div class="sheet-backdrop" id="sheetBackdrop">
+    <div class="sheet-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 id="sheetTitle" style="margin:0;font-size:17px;font-weight:900;">تنبيه</h3>
+        <button type="button" class="drawer-close" id="closeSheetBtn">✕</button>
+      </div>
+      <p id="sheetDesc" style="font-size:13px;color:var(--lumi-muted);line-height:1.6;margin:0 0 16px;"></p>
+      <button type="button" class="btn-primary-teal" id="sheetPrimaryBtn">عرض بطاقة التأمين</button>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        PW_HASH: "lumi_nextcare_master_pw_hash_v1",
+        CLIENTS: "lumi_nextcare_clients_v1",
+        ACTIVE_ID: "lumi_nextcare_active_client_v1"
+      };
+
+      const DEFAULT_CLIENT = {
+        id: "client_1",
+        name: "حسام محمود عبدالتواب محمود",
+        dob: "2000/07/13"
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById("toastMsg");
+        el.textContent = msg;
+        el.style.display = "block";
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          el.style.display = "none";
+        }, 2000);
+      }
+
+      async function sha256(text) {
+        const enc = new TextEncoder().encode(text);
+        const buf = await crypto.subtle.digest("SHA-256", enc);
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function setupPwaIcons() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+
+        const grad = ctx.createRadialGradient(160, 130, 30, 256, 256, 280);
+        grad.addColorStop(0, "#ffe57f");
+        grad.addColorStop(0.5, "#ffc400");
+        grad.addColorStop(1, "#e59a00");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        ctx.beginPath();
+        ctx.arc(256, 256, 128, 0, Math.PI * 2);
+        ctx.lineWidth = 40;
+        ctx.strokeStyle = "rgba(255,255,255,0.96)";
+        ctx.stroke();
+
+        const dataUrl = canvas.toDataURL("image/png");
+        document.getElementById("dynamic-apple-icon").href = dataUrl;
+        document.getElementById("dynamic-favicon").href = dataUrl;
+
+        const manifest = {
+          name: "Lumi by Nextcare",
+          short_name: "Lumi",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#f6f7f9",
+          theme_color: "#0b5d56",
+          icons: [{ src: dataUrl, sizes: "512x512", type: "image/png" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+        document.getElementById("dynamic-manifest").href = URL.createObjectURL(blob);
+      }
+
+      function loadClients() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.CLIENTS);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return [{ ...DEFAULT_CLIENT }];
+      }
+
+      function saveClients(list) {
+        localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(list));
+      }
+
+      function getActiveClient() {
+        const list = loadClients();
+        const activeId = localStorage.getItem(STORAGE_KEYS.ACTIVE_ID);
+        return list.find((c) => c.id === activeId) || list[0];
+      }
+
+      function setActiveClientId(id) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_ID, id);
+      }
+
+      function syncClientUI() {
+        const client = getActiveClient();
+        const clients = loadClients();
+
+        document.getElementById("topClientName").textContent = client.name;
+        document.getElementById("topClientMeta").textContent = `تاريخ الميلاد: ${client.dob}`;
+        document.getElementById("drawerClientName").textContent = client.name;
+        document.getElementById("drawerDobText").textContent = client.dob;
+
+        document.getElementById("cardFrontName").textContent = client.name;
+        document.getElementById("cardFrontDob").textContent = client.dob;
+        document.getElementById("cardBackName").textContent = client.name;
+        document.getElementById("cardBackDob").textContent = client.dob;
+
+        document.getElementById("editClientName").value = client.name;
+        document.getElementById("editClientDob").value = client.dob;
+
+        const chipsWrap = document.getElementById("clientChipsContainer");
+        chipsWrap.innerHTML = "";
+        clients.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "client-chip" + (c.id === client.id ? " active" : "");
+          btn.textContent = c.name;
+          btn.addEventListener("click", () => {
+            setActiveClientId(c.id);
+            syncClientUI();
+            showToast("تم اختيار العميل");
+          });
+          chipsWrap.appendChild(btn);
+        });
+      }
+
+      let failedAttempts = 0;
+      const unlockBtn = document.getElementById("unlockBtn");
+      const pwInput = document.getElementById("masterPasswordInput");
+      const errMsg = document.getElementById("lockErrorMsg");
+      const attemptsEl = document.getElementById("attemptsCounter");
+
+      document.getElementById("togglePwBtn").addEventListener("click", function () {
+        const isPw = pwInput.type === "password";
+        pwInput.type = isPw ? "text" : "password";
+        this.textContent = isPw ? "Hide" : "Show";
+      });
+
+      async function tryUnlock() {
+        const entered = pwInput.value.trim();
+        if (!entered) {
+          errMsg.textContent = "Please enter the master password.";
+          return;
+        }
+        if (failedAttempts >= 5) {
+          errMsg.textContent = "Too many attempts. Reload the page to try again.";
+          return;
+        }
+        const savedHash = localStorage.getItem(STORAGE_KEYS.PW_HASH);
+        const defaultHash = await sha256("1234");
+        const enteredHash = await sha256(entered);
+        const targetHash = savedHash || defaultHash;
+
+        if (enteredHash === targetHash) {
+          errMsg.textContent = "";
+          document.getElementById("lockScreen").style.display = "none";
+          document.getElementById("appShell").style.display = "block";
+          syncClientUI();
+        } else {
+          failedAttempts += 1;
+          attemptsEl.textContent = `${failedAttempts} / 5 attempts`;
+          errMsg.textContent = "Incorrect password. Default test password is 1234.";
+        }
+      }
+
+      unlockBtn.addEventListener("click", tryUnlock);
+      pwInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") tryUnlock();
+      });
+
+      function switchTab(tabName) {
+        document.getElementById("tab-home").style.display = tabName === "home" ? "block" : "none";
+        document.getElementById("tab-care").style.display = tabName === "care" ? "block" : "none";
+        document.getElementById("tab-claims").style.display = tabName === "claims" ? "block" : "none";
+
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        syncClientUI();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById("brandHomeBtn").addEventListener("click", () => switchTab("home"));
+
+      function setCardSide(side) {
+        const isFront = side === "front";
+        document.getElementById("cardFrontView").style.display = isFront ? "block" : "none";
+        document.getElementById("cardBackView").style.display = isFront ? "none" : "block";
+        document.getElementById("flipCardActionBtn").textContent = isFront ? "الوجه الخلفي" : "الوجه الأمامي";
+      }
+
+      function openInsuranceCard() {
+        syncClientUI();
+        setCardSide("front");
+        document.getElementById("insuranceCardModal").classList.add("open");
+      }
+
+      document.getElementById("quickCardBtn").addEventListener("click", openInsuranceCard);
+      document.getElementById("profileViewCardBtn").addEventListener("click", openInsuranceCard);
+      document.getElementById("drawerViewCardBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        openInsuranceCard();
+      });
+
+      document.getElementById("closeCardModalBtn").addEventListener("click", () => {
+        document.getElementById("insuranceCardModal").classList.remove("open");
+      });
+
+      document.getElementById("flipCardActionBtn").addEventListener("click", () => {
+        const frontVisible = document.getElementById("cardFrontView").style.display !== "none";
+        setCardSide(frontVisible ? "back" : "front");
+      });
+
+      const sheetBackdrop = document.getElementById("sheetBackdrop");
+      function openSheet(title, desc) {
+        document.getElementById("sheetTitle").textContent = title;
+        document.getElementById("sheetDesc").textContent = desc;
+        sheetBackdrop.classList.add("open");
+      }
+
+      document.getElementById("closeSheetBtn").addEventListener("click", () => {
+        sheetBackdrop.classList.remove("open");
+      });
+      document.getElementById("sheetPrimaryBtn").addEventListener("click", () => {
+        sheetBackdrop.classList.remove("open");
+        openInsuranceCard();
+      });
+
+      document.querySelectorAll(".service-tile, .ins-row-card, .care-item-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          const title = el.dataset.title || "خدمة Lumi";
+          const desc = el.dataset.desc || "يمكنك استعراض بطاقة التأمين الخاصة بالعميل أو تعديل بياناته.";
+          openSheet(title, desc);
+        });
+      });
+
+      document.getElementById("searchNetworkBtn").addEventListener("click", () => {
+        openSheet("شبكة GN_MI_Yodawy", "البطاقة مفعّلة على شبكة GN_MI_Yodawy للمستشفيات والعيادات والصيدليات.");
+      });
+
+      document.getElementById("openDrawerBtn").addEventListener("click", () => {
+        syncClientUI();
+        document.getElementById("drawerBackdrop").classList.add("open");
+      });
+      document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+      });
+      document.getElementById("drawerOpenProfileBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        switchTab("claims");
+      });
+      document.getElementById("drawerAddPolicyBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        openInsuranceCard();
+      });
+      document.getElementById("drawerOpenNotifBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        openSheet("الإشعارات", "ملف العميل نشط والبطاقة جاهزة للعرض.");
+      });
+      document.getElementById("drawerPromoBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        openSheet("الرمز الترويجي", "العضوية مرتبطة بوثيقة Nile Projects / مصر للتأمين وشبكة GN_MI_Yodawy.");
+      });
+      document.getElementById("drawerHelpBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        openSheet("المساعدة والدعم", "من تبويب المطالبات يمكنك تعديل اسم العميل وتاريخ الميلاد أو إضافة عميل جديد.");
+      });
+      document.getElementById("drawerLegalBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        openSheet("المستندات القانونية", "تُحفظ البيانات محلياً على جهازك وتُحمى بكلمة المرور الرئيسية.");
+      });
+      document.getElementById("drawerLockNowBtn").addEventListener("click", () => {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        pwInput.value = "";
+        errMsg.textContent = "";
+        document.getElementById("appShell").style.display = "none";
+        document.getElementById("lockScreen").style.display = "flex";
+      });
+
+      document.getElementById("saveClientBtn").addEventListener("click", () => {
+        const nameVal = document.getElementById("editClientName").value.trim();
+        const dobVal = document.getElementById("editClientDob").value.trim();
+        if (!nameVal || !dobVal) {
+          showToast("اكتب الاسم وتاريخ الميلاد أولاً");
+          return;
+        }
+        const clients = loadClients();
+        const active = getActiveClient();
+        const updated = clients.map((c) => (c.id === active.id ? { ...c, name: nameVal, dob: dobVal } : c));
+        saveClients(updated);
+        syncClientUI();
+        showToast("تم حفظ التعديلات");
+      });
+
+      document.getElementById("addNewClientBtn").addEventListener("click", () => {
+        const nameVal = document.getElementById("editClientName").value.trim();
+        const dobVal = document.getElementById("editClientDob").value.trim() || "2000/07/13";
+        if (!nameVal) {
+          showToast("اكتب اسم العميل الجديد أولاً");
+          return;
+        }
+        const clients = loadClients();
+        const newClient = {
+          id: "client_" + Date.now(),
+          name: nameVal,
+          dob: dobVal
+        };
+        clients.push(newClient);
+        saveClients(clients);
+        setActiveClientId(newClient.id);
+        syncClientUI();
+        showToast("تمت إضافة العميل");
+      });
+
+      document.getElementById("updateMasterPwBtn").addEventListener("click", async () => {
+        const newPw = document.getElementById("newMasterPwInput").value.trim();
+        if (newPw.length < 4) {
+          showToast("اختر كلمة مرور من 4 خانات على الأقل");
+          return;
+        }
+        const hash = await sha256(newPw);
+        localStorage.setItem(STORAGE_KEYS.PW_HASH, hash);
+        document.getElementById("newMasterPwInput").value = "";
+        showToast("تم تحديث كلمة المرور");
+      });
+
+      setupPwaIcons();
+      syncClientUI();
+    })();
+  </script>
+</body>
+</html>
